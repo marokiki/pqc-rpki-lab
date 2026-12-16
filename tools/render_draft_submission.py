@@ -22,8 +22,11 @@ ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "ietf" / "draft-yoshikawa-sidrops-pqc-rpki.md"
 OUTDIR = ROOT / "ietf" / "submission"
 BIBXML_DIR = ROOT / "ietf" / "bibxml"
-DOCNAME = "draft-yoshikawa-sidrops-pqc-rpki-03"
+DOCNAME = "draft-ietf-sidrops-pqc-rpki-00"
 HISTORICAL_SOURCE_COMMIT = "3cddcf7339eaa46fc5c8d2d9a03764194a9ca80a"
+DRAFT_03_SOURCE_COMMIT = "fb2c2f970226cb0ab1107c2e2a117f078dd9e29a"
+INDIVIDUAL_NAME = "draft-yoshikawa-sidrops-pqc-rpki"
+WG_NAME = "draft-ietf-sidrops-pqc-rpki"
 
 
 @dataclass
@@ -339,9 +342,14 @@ def add_bibxml(parent: ET.Element, filename: str) -> None:
 
 
 def read_source(revision: str) -> str:
-    """Use the shared source for -03 and the frozen source history for older drafts."""
-    if revision == "03":
+    """Use the shared source for the WG draft and frozen history for published drafts."""
+    if revision == "ietf-00":
         return (ROOT / "ietf/draft-yoshikawa-sidrops-pqc-rpki.md").read_text()
+    if revision == "03":
+        return subprocess.check_output(
+            ["git", "show", f"{DRAFT_03_SOURCE_COMMIT}:ietf/draft-yoshikawa-sidrops-pqc-rpki.md"],
+            cwd=ROOT, text=True,
+        )
     filename = f"ietf/draft-yoshikawa-sidrops-pqc-rpki-{revision}.md"
     return subprocess.check_output(
         ["git", "show", f"{HISTORICAL_SOURCE_COMMIT}:{filename}"],
@@ -497,7 +505,7 @@ def build_xml(meta: dict[str, object], abstract: str, middle: str, back: str) ->
     add_sections(middle_el, parse_sections(middle))
 
     back_el = ET.SubElement(rfc, "back")
-    if DOCNAME.endswith("-03"):
+    if DOCNAME.endswith("-03") or DOCNAME.startswith(WG_NAME):
         add_source_references(back_el, back)
         add_sections(back_el, parse_sections(back.split("# References", 1)[0].strip()))
         return rfc
@@ -631,11 +639,18 @@ def build_xml(meta: dict[str, object], abstract: str, middle: str, back: str) ->
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--revision", choices=("00", "01", "02", "03"), default="03")
+    parser.add_argument(
+        "--revision", choices=("00", "01", "02", "03", "ietf-00"), default="ietf-00",
+        help="individual draft revision, or ietf-NN for the SIDROPS WG draft",
+    )
     args = parser.parse_args()
     global SOURCE, DOCNAME
-    DOCNAME = f"draft-yoshikawa-sidrops-pqc-rpki-{args.revision}"
-    SOURCE = ROOT / "ietf" / ("draft-yoshikawa-sidrops-pqc-rpki.md" if args.revision == "03" else f"{DOCNAME}.md")
+    if args.revision.startswith("ietf-"):
+        DOCNAME = f"{WG_NAME}-{args.revision.removeprefix('ietf-')}"
+        SOURCE = ROOT / "ietf" / "draft-yoshikawa-sidrops-pqc-rpki.md"
+    else:
+        DOCNAME = f"{INDIVIDUAL_NAME}-{args.revision}"
+        SOURCE = ROOT / "ietf" / f"{DOCNAME}.md"
     meta, abstract, middle, back = split_source(read_source(args.revision))
     if str(meta["docname"]) != DOCNAME:
         raise ValueError("requested revision does not match source docname")

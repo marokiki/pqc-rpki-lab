@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Draft03SubmissionTest(unittest.TestCase):
     def setUp(self):
-        self.source = (ROOT / 'ietf/draft-yoshikawa-sidrops-pqc-rpki.md').read_text()
+        self.source = renderer.read_source('03')
         self.xml = ET.parse(ROOT / 'ietf/submission/draft-yoshikawa-sidrops-pqc-rpki-03.xml').getroot()
 
     def test_source_and_generated_xml_are_in_sync(self):

@@ -1,13 +1,14 @@
 ---
 title: "Post-Quantum Signature Experiments and Migration Considerations for the Resource Public Key Infrastructure (RPKI)"
 abbrev: "PQC for RPKI"
-docname: draft-yoshikawa-sidrops-pqc-rpki-03
+docname: draft-ietf-sidrops-pqc-rpki-00
 category: info
 ipr: trust200902
 area: Operations and Management
 wg: SIDROPS
 consensus: false
-date: 2026-11-01
+submissiontype: IETF
+date: 2026-12-16
 keyword:
   - RPKI
   - PQC
@@ -697,17 +698,12 @@ Remaining measurement tasks include:
 * HSM performance and support.
 
 
-# Changes from -02
+# Changes from draft-yoshikawa-sidrops-pqc-rpki-03
 
 This section is to be removed before publication as an RFC.
 
-* Clarified the experimental scope and expanded the discussion of premature algorithm selection, migration costs, and operational risks.
-* Updated the implementation status of cryptographic libraries and clarified the limitations of experimental Krill issuance, CSR/PoP processing, and RP interoperability.
-* Replaced the synthetic repository-size model with complete-DER size projections based on an observed RPKI cache and real object structures.
-* Added repository-footprint comparisons for idealized Parallel Publication and Mixed Tree migration using the observed CA hierarchy.
-* Replaced synthetic transport evaluations with projections based on captured RRDP delta activity and snapshot data. Equivalent rsync and Erik Synchronization comparisons remain future work.
-* Clarified the distinction between measured and projected results, including data coverage, assumptions, limitations, and reproducibility.
-* Simplified the presentation of earlier experiments while retaining relevant RP validation results and updating the supporting experimental evidence.
+* Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the SIDROPS working group.
+  The content is otherwise unchanged from draft-yoshikawa-sidrops-pqc-rpki-03.
 
 # Acknowledgements
 
