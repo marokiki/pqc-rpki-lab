@@ -1,5 +1,5 @@
 diff --git a/ietf/draft-yoshikawa-sidrops-pqc-rpki.md b/ietf/draft-yoshikawa-sidrops-pqc-rpki.md
-index 9c47d22..93e9cd0 100644
+index 9c47d22..766baaa 100644
 --- fb2c2f9/ietf/draft-yoshikawa-sidrops-pqc-rpki.md
 +++ ietf/draft-yoshikawa-sidrops-pqc-rpki.md
 @@ -1,13 +1,14 @@
@@ -12,14 +12,15 @@ index 9c47d22..93e9cd0 100644
  ipr: trust200902
  area: Operations and Management
  wg: SIDROPS
- consensus: false
+-consensus: false
 -date: 2026-11-01
++consensus: true
 +submissiontype: IETF
 +date: 2026-12-16
  keyword:
    - RPKI
    - PQC
-@@ -697,17 +698,12 @@ Remaining measurement tasks include:
+@@ -697,17 +698,13 @@ Remaining measurement tasks include:
  * HSM performance and support.
  
  
@@ -37,6 +38,7 @@ index 9c47d22..93e9cd0 100644
 -* Simplified the presentation of earlier experiments while retaining relevant RP validation results and updating the supporting experimental evidence.
 +* Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the SIDROPS working group.
 +  The content is otherwise unchanged from draft-yoshikawa-sidrops-pqc-rpki-03.
++  For changes in earlier revisions, see draft-yoshikawa-sidrops-pqc-rpki-03.
  
  # Acknowledgements
  

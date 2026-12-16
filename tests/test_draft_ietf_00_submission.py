@@ -42,7 +42,7 @@ class DraftIetf00SubmissionTest(unittest.TestCase):
         new_meta = renderer.split_source(self.source)[0]
         old_meta = renderer.split_source(self.adopted)[0]
         self.assertEqual({k for k in new_meta.keys() | old_meta.keys() if new_meta.get(k) != old_meta.get(k)},
-                         {'docname', 'date', 'submissiontype'})
+                         {'docname', 'date', 'submissiontype', 'consensus'})
         self.assertEqual(renderer.split_source(self.source)[1], renderer.split_source(self.adopted)[1])
         body = lambda text: text.split('--- abstract', 1)[1].split('# Changes from', 1)[0]
         tail = lambda text: text.split('# Acknowledgements', 1)[1]
@@ -54,6 +54,7 @@ class DraftIetf00SubmissionTest(unittest.TestCase):
         self.assertEqual(self.xml.find('front/seriesInfo').get('value'), DOCNAME)
         self.assertEqual(self.xml.get('category'), 'info')
         self.assertEqual(self.xml.get('submissionType'), 'IETF')
+        self.assertEqual(self.xml.get('consensus'), 'true')
         self.assertEqual(self.xml.findtext('front/workgroup'), 'SIDROPS')
         self.assertEqual(self.xml.find('front/date').attrib, {'year': '2026', 'month': 'December', 'day': '16'})
         self.assertEqual(len(self.xml.findall('front/author')), 2)

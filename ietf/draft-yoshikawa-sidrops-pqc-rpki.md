@@ -6,7 +6,7 @@ category: info
 ipr: trust200902
 area: Operations and Management
 wg: SIDROPS
-consensus: false
+consensus: true
 submissiontype: IETF
 date: 2026-12-16
 keyword:
@@ -704,6 +704,7 @@ This section is to be removed before publication as an RFC.
 
 * Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the SIDROPS working group.
   The content is otherwise unchanged from draft-yoshikawa-sidrops-pqc-rpki-03.
+  For changes in earlier revisions, see draft-yoshikawa-sidrops-pqc-rpki-03.
 
 # Acknowledgements
 

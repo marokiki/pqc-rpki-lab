@@ -1989,7 +1989,8 @@ Appendix B.  Changes from draft-yoshikawa-sidrops-pqc-rpki-03
 
    *  Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the
       SIDROPS working group.  The content is otherwise unchanged from
-      draft-yoshikawa-sidrops-pqc-rpki-03.
+      draft-yoshikawa-sidrops-pqc-rpki-03.  For changes in earlier
+      revisions, see draft-yoshikawa-sidrops-pqc-rpki-03.
 
 Acknowledgements
 
@@ -2009,8 +2010,63 @@ Authors' Addresses
    Loganaden Velvindron
    cyberstorm.mu
    Mauritius
-   Email: logan@cyberstorm.mu
 
 
 
 Yoshikawa & Velvindron    Expires 19 June 2027                 [Page 36]
+
+Internet-Draft                PQC for RPKI                 December 2026
+
+
+   Email: logan@cyberstorm.mu
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Yoshikawa & Velvindron    Expires 19 June 2027                 [Page 37]

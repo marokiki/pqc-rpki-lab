@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rfc version="3" category="info" ipr="trust200902" docName="draft-ietf-sidrops-pqc-rpki-00" consensus="false" submissionType="IETF">
+<rfc version="3" category="info" ipr="trust200902" docName="draft-ietf-sidrops-pqc-rpki-00" consensus="true" submissionType="IETF">
   <front>
     <title abbrev="PQC for RPKI">Post-Quantum Signature Experiments and Migration Considerations for the Resource Public Key Infrastructure (RPKI)</title>
     <seriesInfo name="Internet-Draft" value="draft-ietf-sidrops-pqc-rpki-00" />
@@ -1189,7 +1189,7 @@
       <t>This section is to be removed before publication as an RFC.</t>
       <ul>
         <li>
-          <t>Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the SIDROPS working group. The content is otherwise unchanged from draft-yoshikawa-sidrops-pqc-rpki-03.</t>
+          <t>Renamed as draft-ietf-sidrops-pqc-rpki following adoption by the SIDROPS working group. The content is otherwise unchanged from draft-yoshikawa-sidrops-pqc-rpki-03. For changes in earlier revisions, see draft-yoshikawa-sidrops-pqc-rpki-03.</t>
         </li>
       </ul>
     </section>
